@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まとめ読み上げ — 2chmm リーダー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <h1 class="wordmark">まとめ<span>読み上げ</span></h1>
+  <p class="tagline">2chmm.com から選んで、聞く</p>
+  <button id="settingsBtn" class="ghost" aria-expanded="false">設定</button>
+</header>
+
+<section id="settings" class="settings" hidden>
+  <div class="field">
+    <label for="voice">読み上げの声</label>
+    <select id="voice"></select>
+  </div>
+  <div class="field">
+    <label for="rate">速さ <output id="rateOut">1.1</output></label>
+    <input type="range" id="rate" min="0.6" max="2.2" step="0.05" value="1.1">
+  </div>
+  <div class="field">
+    <label for="pitch">高さ <output id="pitchOut">1.0</output></label>
+    <input type="range" id="pitch" min="0.5" max="1.8" step="0.05" value="1">
+  </div>
+  <div class="field checks">
+    <label><input type="checkbox" id="pauseOnMedia" checked> 画像・動画で読み上げを止める</label>
+    <label><input type="checkbox" id="autoShowImages"> 画像を最初から表示する</label>
+    <label><input type="checkbox" id="autoNext" checked> 記事が終わったら次へ進む</label>
+  </div>
+</section>
+
+<main class="grid">
+
+  <!-- 左: 記事を選ぶ -->
+  <section class="panel picker">
+    <div class="panel-head">
+      <h2>記事を選ぶ</h2>
+      <button id="reload" class="ghost small">再取得</button>
+    </div>
+
+    <div id="cats" class="cats"></div>
+
+    <div class="filters">
+      <input type="search" id="q" placeholder="キーワードで絞る（スペース区切り）">
+      <input type="search" id="ng" placeholder="除外ワード">
+    </div>
+
+    <div class="listmeta">
+      <span id="listCount">読み込み中…</span>
+      <button id="addSelected" class="primary small" disabled>キューに追加</button>
+    </div>
+
+    <ol id="list" class="list"></ol>
+  </section>
+
+  <!-- 右: 聞く -->
+  <section class="panel player">
+    <div class="panel-head">
+      <h2>再生キュー</h2>
+      <button id="clearQueue" class="ghost small">空にする</button>
+    </div>
+    <ol id="queue" class="queue"></ol>
+
+    <!-- シグネチャ: いま読んでいる一文 -->
+    <div class="stage" id="stage">
+      <div class="stage-rail"><div class="stage-rail-fill" id="railFill"></div></div>
+      <p class="now-site" id="nowSite">—</p>
+      <p class="now-title" id="nowTitle">記事を選んでください</p>
+      <p class="now-line" id="nowLine">左の一覧からチェックを入れて「キューに追加」</p>
+    </div>
+
+    <div class="controls">
+      <button id="prevBlock" class="ctl" title="前の段落">◀◀</button>
+      <button id="playPause" class="ctl big" title="再生 / 一時停止">▶</button>
+      <button id="nextBlock" class="ctl" title="次の段落">▶▶</button>
+      <button id="nextArticle" class="ctl" title="次の記事">⏭ 記事</button>
+      <button id="stop" class="ctl" title="停止">■</button>
+    </div>
+
+    <article id="body" class="body" aria-live="polite"></article>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
